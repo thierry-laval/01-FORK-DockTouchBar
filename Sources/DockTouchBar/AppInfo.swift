@@ -6,8 +6,26 @@ enum AppInfo {
     /// 打包文件名（.app、.dmg、进程名）和 Application Support 目录名。
     static let fileName = "DockTouchBar"
     static let author = "hooosberg"
-    static let productPageURL = URL(string: "https://hooosberg.com/apps/docktouchbar")!
-    static let diaryURL = URL(string: "https://hooosberg.com/apps/docktouchbar/diary")!
+    static var productPageURL: URL {
+        URL(string: L10n.isChinese
+            ? "https://hooosberg.com/apps/docktouchbar?utm_source=docktouchbar&utm_medium=about"
+            : "https://hooosberg.com/en/apps/docktouchbar?utm_source=docktouchbar&utm_medium=about")!
+    }
+    static var moreAppsURL: URL {
+        URL(string: L10n.isChinese
+            ? "https://hooosberg.com/apps?utm_source=docktouchbar&utm_medium=about"
+            : "https://hooosberg.com/en/apps?utm_source=docktouchbar&utm_medium=about")!
+    }
+    static var leanTakeURL: URL {
+        URL(string: L10n.isChinese
+            ? "https://leantake.hooosberg.com/zh?utm_source=docktouchbar&utm_medium=about"
+            : "https://leantake.hooosberg.com/?utm_source=docktouchbar&utm_medium=about")!
+    }
+    static var needleVoxURL: URL {
+        URL(string: L10n.isChinese
+            ? "https://needlevox.hooosberg.com/zh?utm_source=docktouchbar&utm_medium=about"
+            : "https://needlevox.hooosberg.com/?utm_source=docktouchbar&utm_medium=about")!
+    }
     static let githubProfileURL = URL(string: "https://github.com/hooosberg")!
     static let repositoryURL = URL(string: "https://github.com/hooosberg/DockTouchBar")!
 
@@ -21,6 +39,9 @@ enum AppInfo {
     }
 
     static let contributors: [Contributor] = [
+        Contributor(handle: "justdesigncn-dot",
+                    zh: "提出拆分“点击热区”与“防误触间距”，促成多档按钮宽度（36–100pt）与宽热区淡底衬，已在 1.32 实现（#13）",
+                    en: "Proposed separating tappable button width from anti-misclick spacing, leading to configurable button width tiers (36–100pt) and a subtle pill backdrop in 1.32 (#13)"),
         Contributor(handle: "thierry-laval",
                     zh: "可在程序坞隐藏图标（PR #5）· 按住 ⌥ 长按强制退出（PR #6）· 通用二进制构建回退（PR #7）· 设置页权限状态自动刷新（PR #11）· 法语翻译补全（PR #12）",
                     en: "Hide the Dock icon (PR #5) · Hold ⌥ while long-pressing to force quit (PR #6) · Universal build fallback (PR #7) · Settings permission status refresh (PR #11) · Complete French translations (PR #12)"),

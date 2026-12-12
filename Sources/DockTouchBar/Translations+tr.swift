@@ -92,7 +92,7 @@ extension Translations {
         "Your Dock on the Touch Bar": "Dock'unuz Touch Bar'da",
         "By {0}": "Geliştirici: {0}",
         "Product page": "Ürün sayfası",
-        "Build diary": "Geliştirme günlüğü",
+        "More Mac apps": "Diğer Mac uygulamaları",
         "If it helps you, a Star on GitHub would mean a lot.": "Yardımcı olmuşsa, GitHub'da bir Star çok anlam ifade eder.",
         "Star on GitHub": "GitHub'da Star Yap",
         "© 2026 {0} · Free for personal use, commercial use requires a separate license": "© 2026 {0} · Kişisel kullanım için ücretsiz, ticari kullanım ayrı bir lisans gerektirir",
@@ -181,5 +181,14 @@ extension Translations {
         "Re-check and restore after yielding": "Çekildikten sonra yeniden denetle ve geri getir",
         "When on, the Dock hides temporarily and returns afterward. If the release of Fn or the end of a capture is missed, the Dock comes back on its own within this time; it never returns early while Fn is still held.": "Açıkken Dock geçici olarak gizlenir ve sonra geri döner. Fn'nin bırakılması veya bir yakalamanın bitmesi kaçırılırsa Dock bu süre içinde kendiliğinden geri gelir; Fn basılı olduğu sürece asla erken dönmez.",
         "Centers the icons when they fit (align right is in Settings); once they overflow the Touch Bar they start from the left and scroll": "Sığdıklarında simgeleri ortalar (sağa hizalama Ayarlar'da); Touch Bar'ı aşarlarsa soldan başlar ve kayar",
+        "Button width": "Düğme genişliği",
+        "Extra compact (36pt)": "Çok sıkı (36 pt)",
+        "Compact (40pt)": "Sıkı (40 pt)",
+        "Slightly wide (48pt)": "Biraz geniş (48 pt)",
+        "Medium (56pt)": "Orta (56 pt)",
+        "Relaxed (70pt)": "Ferah (70 pt)",
+        "Wide (84pt)": "Geniş (84 pt)",
+        "Extra wide (100pt)": "Çok geniş (100 pt)",
+        "Button width sets the tappable area around each icon (wider options add a subtle pill backdrop while keeping the icon size); icon spacing sets the non-tappable gap between buttons.": "Düğme genişliği her simge çevresindeki dokunulabilir alanı belirler (daha geniş seçenekler simge boyutunu koruyarak hafif bir kapsül arka plan ekler); simge aralığı düğmeler arasındaki dokunulamayan boşluğu ayarlar.",
     ]
 }

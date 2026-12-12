@@ -92,7 +92,7 @@ extension Translations {
         "Your Dock on the Touch Bar": "Ваш Dock на Touch Bar",
         "By {0}": "Автор: {0}",
         "Product page": "Страница продукта",
-        "Build diary": "Дневник разработки",
+        "More Mac apps": "Другие приложения для Mac",
         "If it helps you, a Star on GitHub would mean a lot.": "Если это вам помогает, звезда на GitHub будет значить очень много.",
         "Star on GitHub": "Звезда на GitHub",
         "© 2026 {0} · Free for personal use, commercial use requires a separate license": "© 2026 {0} · Свободно для личного использования, коммерческое использование требует отдельной лицензии",
@@ -181,5 +181,14 @@ extension Translations {
         "Re-check and restore after yielding": "Перепроверять и возвращать после уступки",
         "When on, the Dock hides temporarily and returns afterward. If the release of Fn or the end of a capture is missed, the Dock comes back on its own within this time; it never returns early while Fn is still held.": "Если включено, Dock временно скрывается и затем возвращается. Если отпускание Fn или конец съёмки пропущены, Dock сам вернётся в течение этого времени; пока Fn удерживается, раньше он не возвращается.",
         "Centers the icons when they fit (align right is in Settings); once they overflow the Touch Bar they start from the left and scroll": "Центрирует значки, если они помещаются (выравнивание вправо — в настройках); если не помещаются на Touch Bar, начинаются слева и прокручиваются",
+        "Button width": "Ширина кнопки",
+        "Extra compact (36pt)": "Очень компактная (36 pt)",
+        "Compact (40pt)": "Компактная (40 pt)",
+        "Slightly wide (48pt)": "Чуть шире (48 pt)",
+        "Medium (56pt)": "Средняя (56 pt)",
+        "Relaxed (70pt)": "Свободная (70 pt)",
+        "Wide (84pt)": "Широкая (84 pt)",
+        "Extra wide (100pt)": "Очень широкая (100 pt)",
+        "Button width sets the tappable area around each icon (wider options add a subtle pill backdrop while keeping the icon size); icon spacing sets the non-tappable gap between buttons.": "Ширина кнопки задаёт область нажатия вокруг каждого значка (в широких вариантах добавляется лёгкая капсульная подложка без увеличения значка); интервал задаёт некликабельный зазор между кнопками.",
     ]
 }

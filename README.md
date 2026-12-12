@@ -11,8 +11,8 @@
   <br>
   Tap to switch · double-tap to minimize · long-press to quit
   <br>
-  <a href="https://hooosberg.com/apps/docktouchbar">Product page</a> ·
-  <a href="https://hooosberg.com/apps/docktouchbar/diary">Build diary</a>
+  <a href="https://hooosberg.com/en/apps/docktouchbar?utm_source=docktouchbar&utm_medium=readme">Product page</a> ·
+  <a href="https://hooosberg.com/en/apps?utm_source=docktouchbar&utm_medium=readme">More Mac apps</a>
 </p>
 
 <p align="center">
@@ -71,7 +71,7 @@ DockTouchBar puts your Dock on the Touch Bar: tap, double-tap, long-press. If yo
 | **Coffee cup** (right end) | Take a break: hide the Dock and hand the Touch Bar back to the system (brightness, volume). It returns on its own after 10–60 s |
 | **Center / maximize button** (far right) | Center the frontmost window; tap again to maximize, and again to center. Needs Accessibility permission |
 
-Menu bar menu: Show Dock on Touch Bar, Only show running apps, Center the icons, Show the center / maximize button, Hide icon in Dock, Launch at login, Settings…. **Settings** has icon position (left / center / right), icon spacing, break length, centered-window size, double-tap, long-press time and season, yielding to system Touch Bar controls (screenshot / recording and Fn, with a re-check timer that brings the Dock back if the end of a yield is missed), language (12), the Accessibility status and a "why can't I see the Dock?" diagnosis. Other pages: **Pair agents**, **How to use**, **About** (with thanks to contributors).
+Menu bar menu: Show Dock on Touch Bar, Only show running apps, Center the icons, Show the center / maximize button, Hide icon in Dock, Launch at login, Settings…. **Settings** has icon position (left / center / right), button width (36–100pt across 7 tiers, with a subtle pill backdrop on wider tiers), icon spacing (0–24pt), break length, centered-window size, double-tap, long-press time and season, yielding to system Touch Bar controls (screenshot / recording and Fn, with a re-check timer that brings the Dock back if the end of a yield is missed), language (12), the Accessibility status and a "why can't I see the Dock?" diagnosis. Other pages: **Pair agents**, **How to use**, **About** (with thanks to contributors).
 
 **Hide the Dock icon:** Settings → General → *Hide icon in Dock* keeps the app running in the background with only the menu bar icon.
 
@@ -97,16 +97,26 @@ No agent-specific plugins: copy one prompt, paste it to your agent, and it conne
 
 | Agent | How it connects |
 |---|---|
-| Claude Code (Terminal / 终端 CLI), Codex (ChatGPT app / CLI), Qoder, WorkBuddy | its own hooks |
-| Antigravity, Qwen Work (千问办公) | a rule in its long-term instructions (`GEMINI.md` for Antigravity); no hooks, so it relies on the agent following the rule |
+| Claude Code (Terminal / 终端 CLI), Codex (ChatGPT app / CLI), Antigravity (`~/.gemini/config/hooks.json`, zero-token async `--json`), Qoder, WorkBuddy | its own hooks |
+| Qwen Work (千问办公) | a rule in its long-term instructions; no hooks, so it relies on the agent following the rule |
 | Doubao Work (豆包) | DockTouchBar reads its session files, read-only |
 | **Anything else** | paste the prompt; it picks hooks or an instruction rule and reports back |
 
 The list is only what has been tried (on the author's Mac), not a limit.
 
-## Why
+## Why DockTouchBar (vs. Pock & MTMR)
 
-Pock and friends can put the Dock on the Touch Bar, but they do a lot more, and in daily use the bar tends to disappear or stop responding. DockTouchBar keeps to one job and does it well: native Swift and AppKit, no third-party dependencies, event-driven (0.0% CPU idle, about 30 MB), self-healing after sleep, screen unlock and Control Strip restarts, and private APIs resolved at runtime so a missing one switches a feature off instead of crashing. No analytics or accounts; update checks and downloads are the only network use. 12 interface languages.
+Pock and friends can put the Dock on the Touch Bar, but Pock has largely stopped receiving updates and widget-heavy tools tend to disappear or freeze on modern macOS. DockTouchBar keeps to one job and does it well: native Swift and AppKit, no third-party dependencies, event-driven (0.0% CPU idle, about 30 MB), self-healing after sleep, screen unlock and Control Strip restarts, and private APIs resolved at runtime so a missing one switches a feature off instead of crashing. No analytics or accounts; update checks and downloads are the only network use. 12 interface languages.
+
+| | DockTouchBar | Pock | MTMR |
+|---|---|---|---|
+| **Active maintenance (macOS 15+ / Apple Silicon)** | ✅ Actively maintained | ⚠️ Long unmaintained | ⚠️ Config-driven (JSON) |
+| **Idle CPU / Memory** | 0.0% CPU · ~30 MB | Higher (widget plugins) | Low |
+| **Setup** | Zero config, works out of the box | Widget manager | JSON preset required |
+| **Sleep / unlock / Control Strip recovery** | ✅ Automatic self-healing | ⚠️ Often disappears | Partial |
+| **One-tap window center / maximize** | ✅ Built-in (fixes Chrome/Electron AX issues) | ❌ | ❌ |
+| **AI coding agent live status (Claude Code, Codex…)** | ✅ Built-in pixel animations | ❌ | ❌ |
+| **Apple notarized DMG & in-app updater** | ✅ Signed & notarized | ⚠️ Legacy builds | ⚠️ Manual / Homebrew |
 
 If DockTouchBar is useful to you, a ⭐ Star on GitHub is the best way to say thanks.
 
@@ -165,6 +175,7 @@ DockTouchBar is better because of these people:
 
 | Who | Contribution |
 |---|---|
+| [@justdesigncn-dot](https://github.com/justdesigncn-dot) | Proposed separating tappable button width from anti-misclick spacing, leading to configurable button width tiers (36–100pt) with a subtle pill backdrop in 1.32 (#13) |
 | [@thierry-laval](https://github.com/thierry-laval) | Hide the Dock icon (PR #5) · Hold ⌥ while long-pressing to force quit (PR #6) · Universal build fallback (PR #7) · Settings permission status refresh (PR #11) · Complete French translations (PR #12) |
 | [@1dea193073](https://github.com/1dea193073) | Better agent-pairing diagnostics, demo vs. real activity (PR #3) |
 | [@Aserti2](https://github.com/Aserti2) | Asked for a way to hide the Dock icon (#4) |
@@ -173,6 +184,12 @@ DockTouchBar is better because of these people:
 
 The same list is in the app: **Settings → About → Thanks**.
 
+## Companion Mac Tools
+
+- [**LeanTake**](https://leantake.hooosberg.com/?utm_source=docktouchbar&utm_medium=readme) — 4.6 MB native macOS screen recorder & free virtual camera (zero export wait).
+- [**NeedleVox**](https://needlevox.hooosberg.com/?utm_source=docktouchbar&utm_medium=readme) — ~4 MB offline Mac voice dictation for coding & writing.
+- [**Tedcub**](https://tedcub.hooosberg.com/?utm_source=docktouchbar&utm_medium=readme) — Free MIT open-source local-first AI desktop chat workbench.
+
 ## License
 
-[PolyForm Noncommercial License 1.0.0](LICENSE): free to use, copy, modify and share for **personal and other noncommercial purposes**. Commercial use needs a separate license from the author ([hooosberg.com](https://hooosberg.com/)). This is a source-available license, not an OSI-approved open source license. Copyright © 2026 hooosberg.
+[PolyForm Noncommercial License 1.0.0](LICENSE): free to use, copy, modify and share for **personal and other noncommercial purposes**. Commercial use needs a separate license from the author ([hooosberg.com](https://hooosberg.com/?utm_source=docktouchbar&utm_medium=readme)). This is a source-available license, not an OSI-approved open source license. Copyright © 2026 hooosberg.

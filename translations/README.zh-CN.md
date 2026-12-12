@@ -11,8 +11,8 @@
   <br>
   单击切换 · 双击最小化 · 长按退出
   <br>
-  <a href="https://hooosberg.com/apps/docktouchbar">产品页</a> ·
-  <a href="https://hooosberg.com/apps/docktouchbar/diary">开发日记</a>
+  <a href="https://hooosberg.com/apps/docktouchbar?utm_source=docktouchbar&utm_medium=readme">产品页</a> ·
+  <a href="https://hooosberg.com/apps?utm_source=docktouchbar&utm_medium=readme">更多 Mac 工具</a>
 </p>
 
 <p align="center">
@@ -71,7 +71,7 @@ DockTouchBar 把 Dock 放到 Touch Bar 上：单击、双击、长按。如果�
 | **咖啡杯**（右端） | 歇一会儿：暂时隐藏 Dock，把 Touch Bar 还给系统（亮度、音量）。10–60 秒后自动恢复 |
 | **居中 / 最大化按钮**（最右边） | 把最前面的 App 窗口居中；再点一下最大化，再点一下回到居中。需要辅助功能权限 |
 
-菜单栏菜单：在 Touch Bar 上显示 Dock、只显示正在运行的 App、图标居中、显示居中 / 最大化按钮、在程序坞中隐藏图标、登录时启动、设置…。**设置**里有：图标位置（靠左 / 居中 / 靠右）、图标间距、咖啡杯时长、居中窗口大小、双击、长按时间与季节、让位给系统 Touch Bar 控制（截图 / 录屏和 Fn，带一个自动核对定时器：万一没收到“让位结束”，Dock 会自己回来）、语言（12 种）、辅助功能状态，以及“为什么看不到 Dock？”诊断。其他页面：**配对智能体**、**使用说明**、**关于**（含致谢）。
+菜单栏菜单：在 Touch Bar 上显示 Dock、只显示正在运行的 App、图标居中、显示居中 / 最大化按钮、在程序坞中隐藏图标、登录时启动、设置…。**设置**里有：图标位置（靠左 / 居中 / 靠右）、按钮宽度（36–100pt 共 7 档，加宽后带极淡圆角底衬标出热区）、图标间距（0–24pt）、咖啡杯时长、居中窗口大小、双击、长按时间与季节、让位给系统 Touch Bar 控制（截图 / 录屏和 Fn，带一个自动核对定时器：万一没收到“让位结束”，Dock 会自己回来）、语言（12 种）、辅助功能状态，以及“为什么看不到 Dock？”诊断。其他页面：**配对智能体**、**使用说明**、**关于**（含致谢）。
 
 **在程序坞中隐藏图标：** 设置 → 通用 → *在程序坞中隐藏图标*，App 会继续在后台运行，只保留菜单栏图标。
 
@@ -104,9 +104,19 @@ DockTouchBar 把 Dock 放到 Touch Bar 上：单击、双击、长按。如果�
 
 此列表只是目前试过的（在作者的 Mac 上），并非上限。
 
-## 为什么做这个
+## 为什么选 DockTouchBar（替代 Pock / MTMR）
 
-Pock 等同类工具也能把 Dock 放到 Touch Bar 上，但它们做的事情更多，日常使用中 Touch Bar 容易消失或停止响应。DockTouchBar 只专注一件事，并把它做好：原生 Swift 和 AppKit，没有第三方依赖；事件驱动（空闲时 CPU 0.0%，约 30 MB 内存）；睡眠唤醒、屏幕解锁和控制条进程重启后能自动恢复；私有接口在运行时解析，缺失时只关闭对应功能，而不会崩溃。没有统计和账号；网络用途仅限检查更新和下载。界面支持 12 种语言。
+Pock 等同类工具也能把 Dock 放到 Touch Bar 上，但 Pock 长期停更、小组件越多日常越容易消失或无响应。DockTouchBar 只专注一件事并把它做好：原生 Swift 和 AppKit，零第三方依赖；事件驱动（空闲 CPU 0.0%，约 30 MB 内存）；睡眠唤醒、锁屏解锁和控制条进程重启后自动恢复；私有接口运行时解析，缺失时安全降级而不是崩溃。没有统计和账号，网络仅用于检查与下载更新，支持 12 种语言。
+
+| 对比项 | DockTouchBar | Pock | MTMR |
+|---|---|---|---|
+| **维护状态（新 macOS / Apple Silicon）** | ✅ 持续维护，适配最新系统 | ⚠️ 长期停更 | ⚠️ 需手写/导入 JSON |
+| **空闲资源占用** | 0.0% CPU · 约 30 MB | 偏高（多小组件） | 较低 |
+| **上手门槛** | 零配置，装完即用 | 需管理小组件 | 需折腾 JSON 预设 |
+| **睡眠/解锁/控制条重启恢复** | ✅ 自动监听恢复 | ⚠️ 经常消失 | 部分支持 |
+| **一键窗口居中 / 最大化** | ✅ 内置（兼容 Chrome/Electron） | ❌ | ❌ |
+| **AI 编程智能体实时状态灯** | ✅ 原生像素动画（Claude Code/Codex 等） | ❌ | ❌ |
+| **Apple 公证 DMG 与内置自动更新** | ✅ Developer ID 签名公证 | ⚠️ 旧版包 | ⚠️ 手动更新 |
 
 如果 DockTouchBar 对你有用，在 GitHub 上点个 ⭐ Star 就是最好的感谢。
 
@@ -165,6 +175,7 @@ DockTouchBar 因为以下这些人而变得更好：
 
 | 贡献者 | 贡献 |
 |---|---|
+| [@justdesigncn-dot](https://github.com/justdesigncn-dot) | 提出拆分“点击热区”与“防误触间距”，促成多档按钮宽度（36–100pt）与宽热区淡底衬，已在 1.32 实现（#13） |
 | [@thierry-laval](https://github.com/thierry-laval) | 在程序坞中隐藏图标（PR #5）· 长按时按住 ⌥ 强制退出（PR #6）· 通用二进制构建回退到原生构建系统（PR #7） |
 | [@1dea193073](https://github.com/1dea193073) | 改进智能体配对诊断，区分演示与真实活动（PR #3） |
 | [@Aserti2](https://github.com/Aserti2) | 提出希望能隐藏 Dock 图标的需求（#4） |
@@ -173,6 +184,12 @@ DockTouchBar 因为以下这些人而变得更好：
 
 App 内也有同样的名单：**设置 → 关于 → 致谢**。
 
+## 同作者 Mac 搭档工具
+
+- [**恰录 LeanTake**](https://leantake.hooosberg.com/zh?utm_source=docktouchbar&utm_medium=readme) — 4.6 MB 原生 Mac 轻量录屏与免费虚拟摄像头（零导出等待）。
+- [**轻声说 NeedleVox**](https://needlevox.hooosberg.com/zh?utm_source=docktouchbar&utm_medium=readme) — ~4 MB 离线极速 Mac 语音录入工具。
+- [**Tedcub**](https://tedcub.hooosberg.com/zh?utm_source=docktouchbar&utm_medium=readme) — 免费开源本地多角色 AI 像素群聊工作台。
+
 ## 许可证
 
-[PolyForm Noncommercial License 1.0.0](../LICENSE)：可免费用于**个人及其他非商业用途**，包括使用、复制、修改和分享。**商业使用需要另行向作者取得授权**，请通过 [hooosberg.com](https://hooosberg.com/) 联系。这是“源码可见”（source-available）许可证，不是 OSI 认可的开源许可证。Copyright © 2026 hooosberg。
+[PolyForm Noncommercial License 1.0.0](../LICENSE)：可免费用于**个人及其他非商业用途**，包括使用、复制、修改和分享。**商业使用需要另行向作者取得授权**，请通过 [hooosberg.com](https://hooosberg.com/?utm_source=docktouchbar&utm_medium=readme) 联系。这是“源码可见”（source-available）许可证，不是 OSI 认可的开源许可证。Copyright © 2026 hooosberg。
