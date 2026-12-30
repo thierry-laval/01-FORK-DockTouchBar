@@ -213,7 +213,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     }
 
     @objc private func toggleHideDockIcon() {
-        defaults.set(!defaults.bool(forKey: Key.hideDockIcon), forKey: Key.hideDockIcon)
+        let shouldHide = !defaults.bool(forKey: Key.hideDockIcon)
+        defaults.set(shouldHide, forKey: Key.hideDockIcon)
+        NSApp.setActivationPolicy(shouldHide ? .accessory : .regular)
     }
 
     @objc private func toggleLaunchAtLogin() {
