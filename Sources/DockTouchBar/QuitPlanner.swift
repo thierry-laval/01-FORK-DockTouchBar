@@ -5,7 +5,7 @@ import ApplicationServices
 ///
 /// 背景（苹果的机制）：`NSRunningApplication.terminate()` 只是“发出退出请求”，返回 true 不代表退出了，App 可以拒绝或者推迟：
 /// 有未保存的文稿会弹出“要保存吗”，终端里有进程在跑会弹确认，这时 App 在后台等你回答，而你在 Touch Bar 上什么都看不到。
-/// `forceTerminate()` 是直接杀进程，会丢数据，这里不用。访达不能被正常退出（默认没有“退出”菜单项）。
+/// `forceTerminate()` 会强制结束进程，可能丢失未保存的数据；只有用户明确选择强制退出时才使用。访达不能被正常退出（默认没有“退出”菜单项）。
 enum QuitPlan {
     /// 退出整个 App（等同 ⌘Q）。
     case quitApp
@@ -76,7 +76,6 @@ enum QuitPlanner {
             }
         case .forceQuitApp:
             _ = app.forceTerminate()
-            kill(pid, SIGKILL)
             wait(until: { isGoneFromSight(app, pid: pid) }) { finished in
                 completion(finished ? .done : .stillOpen)
             }
